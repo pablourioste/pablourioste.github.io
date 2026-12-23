@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Urioste</title>
+<meta name="description" content="Pablo Urioste, aerospace engineer. Trajectory optimisation, guidance and control, on the way to reusable rockets.">
+<meta property="og:title" content="Pablo Urioste, aerospace engineer">
+<meta property="og:description" content="Trajectory optimisation, guidance and control, on the way to reusable rockets.">
+<meta property="og:image" content="https://pablourioste.github.io/assets/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1433'/%3E%3Cpath d='M12 21V9q4-6 8 0v12z' fill='%23fff'/%3E%3Cpath d='M13 22h6l-3 8z' fill='%23ff9a4d'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+/* One sky for the whole page: space at the top, dawn at the landing pad. A night subject, so one palette in both themes. */
+:root{color-scheme:dark;--ink:#f3f6fd;--soft:#b9c6e2;--line:#7fb0ff;--fire:#ff9a4d;--mid:150px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color:var(--ink);background:#070c1f;font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px)}h2{font-size:clamp(30px,3.5vw,44px)}
+p{margin:0 0 14px;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+img,video{display:block;width:100%;height:auto;border-radius:10px;background:#111a38}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:22px;padding:0 max(4vw,16px);height:60px;background:rgba(7,12,31,.86);font-size:16px}
+nav a{text-decoration:none;color:var(--soft);padding:12px 0}nav a:hover{color:#fff}
+nav .me{font:700 20px "Barlow Semi Condensed",Barlow,sans-serif;color:#fff;margin-right:auto}
+#alt{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}#alt b{color:#fff;font-weight:600;display:inline-block;min-width:3.6em;text-align:right}
+@media(max-width:700px){nav .x{display:none}}
+</style>
+<nav aria-label="Main"><a class="me" href="#top">Pablo Urioste</a><a class="x" href="#path">Path</a><a href="projects.html">Projects</a><a class="x" href="#off">Outside work</a><a class="x" href="#contact">Contact</a><span id="alt" aria-hidden="true">Altitude <b>100 km</b></span></nav>
+
+<style>
+main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52%,#263579 80%,#4a4a92 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--mid) minmax(0,1fr);align-items:center;width:min(1200px,100%);margin:auto;padding:0 max(4vw,16px)}
+.hero{min-height:min(820px,calc(100svh - 60px));padding-block:40px 70px}
+.hero p{font-size:20px;color:var(--soft);margin-top:22px}
+.hero .ph{grid-column:3;justify-self:center;width:min(100%,430px)}.hero .ph img{aspect-ratio:4/5;object-fit:cover}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.go a{display:inline-block;padding:11px 22px;border-radius:8px;border:1.5px solid #6d86c4;text-decoration:none;font-weight:600}
+.go a:hover{border-color:#fff}.go .one{background:var(--fire);border-color:var(--fire);color:#1d0f04}
+figcaption,.cap{font-size:15px;color:var(--soft);margin-top:9px}figure{margin:0}
+#rk{position:absolute;left:0;top:0;width:2px;height:2px;overflow:visible;z-index:3;pointer-events:none}
+.fl{animation:f .14s linear infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes f{to{transform:scaleY(.82)}}
+.leg{transition:transform .7s}.l1{transform:rotate(-140deg)}.l2{transform:rotate(140deg)}.down .leg{transform:none}.down .fl{opacity:0;transition:opacity .5s .4s}
+</style>
+<main id="top">
+<svg id="sky" aria-hidden="true"><g id="stars"></g><path id="plan" fill="none" stroke="#7fb0ff" stroke-opacity=".6" stroke-width="2.500" stroke-dasharray="2 11" stroke-linecap="round"/><path id="done" fill="none" stroke="#ff9a4d" stroke-width="3.500" stroke-linecap="round"/><g id="nodes"></g></svg>
+<svg id="rk" aria-hidden="true"><g id="body"><g id="sc">
+<g class="fl"><path d="M-8 34C-13 58-6 82 0 98C6 82 13 58 8 34Z" fill="#ff8a3c"/><path d="M-4.500 34C-7 48-3 62 0 72C3 62 7 48 4.500 34Z" fill="#fff3d0"/></g>
+<g transform="translate(-8,26)"><path class="leg l1" d="M0 0L-19 21M-24 21H-14" stroke="#b7c4dc" stroke-width="3.200" stroke-linecap="round"/></g><g transform="translate(8,26)"><path class="leg l2" d="M0 0L19 21M14 21H24" stroke="#b7c4dc" stroke-width="3.200" stroke-linecap="round"/></g>
+<path d="M-6 28L-8 36H8L6 28Z" fill="#46536b"/><path d="M-10 30V-42Q-10-47-6-47H6Q10-47 10-42V30Z" fill="#fff"/><path d="M3-47H6Q10-47 10-42V30H3Z" fill="#cdd6e8"/><path d="M-10-30H10V-20H-10ZM-10 18H10V30H-10Z" fill="#17213f"/><path d="M-10-38H-20V-33.500H-10ZM10-38H20V-33.500H10Z" fill="#8b99b5"/></g></g></svg>
+
+<header class="row hero">
+  <div><h1>I plan trajectories. I want to land rockets.</h1>
+  <p>I'm Pablo Urioste, an aerospace engineer from the Barcelona area and a master's student at UPC. I work on trajectory optimisation, guidance and control.</p>
+  <div class="go"><a class="one" href="#path">Follow the descent</a><a href="projects.html">See my projects</a></div></div>
+  <figure class="ph"><img src="assets/portrait.jpg" width="900" height="1125" alt="Pablo smiling in a suit and a blue graduation sash"></figure>
+</header>
+
+<style>
+.st{padding-block:clamp(56px,8vw,104px)}
+.when{display:block;font-size:17px;font-weight:500;color:var(--fire);margin-bottom:10px}
+.st h2{margin-bottom:16px}.st p{color:#d6dff2}
+.st.r .t{grid-column:3}.st .m{grid-column:3;grid-row:1}.st.r .m{grid-column:1}
+.big{display:flex;align-items:baseline;gap:14px;margin:20px 0}.big b{flex:none;font:700 clamp(52px,6vw,76px)/.95 "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap}.big span{color:var(--soft);max-width:24ch;line-height:1.35}
+.mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mos>*{height:100%;object-fit:cover}.mos .w2{grid-column:1/-1}.mos .tl{aspect-ratio:4/5}.mos .sq{aspect-ratio:1}
+</style>
+<div id="path"></div>
+<style>
+.kid{position:relative;isolation:isolate}.kid::before{content:"";position:absolute;inset:-60px 0;z-index:-1;background:url(assets/milkyway.jpg) 50% 42%/cover;filter:blur(1.6px);-webkit-mask:linear-gradient(transparent,#000 24%,#000 74%,transparent);mask:linear-gradient(transparent,#000 24%,#000 74%,transparent)}
+.kid::after{content:"";position:absolute;inset:-60px 0;z-index:-1;background:linear-gradient(90deg,rgba(7,12,31,.66),rgba(7,12,31,.4) 48%,rgba(7,12,31,0) 74%);-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.kid .row{min-height:min(640px,86vh)}.kid h2{font-size:clamp(34px,4.4vw,56px)}.kid p{font-size:20px;color:#e3eafa}
+</style>
+<section class="kid" data-n><div class="row st"><div class="t"><span class="when">As a kid</span><h2>I was going to build my family a rocket</h2>
+<p>I used to say I would be an astronaut, and that I'd build a rocket to take them all up there with me.</p>
+<p>A lot has changed, and I no longer want to be one. The passion for space, and for making things work, never left.</p></div></div></section>
+<section class="row st" data-n>
+  <div class="t"><span class="when">2022 to 2026, Terrassa</span><h2>Four years learning how things fly</h2>
+  <p>I studied aerospace engineering at ESEIAAT, the UPC school in Terrassa. One term it was the air loads on a helicopter rotor, another a transfer from Earth to Jupiter.</p>
+  <p>The part that stuck with me was the question behind everything else on this page: how do you make a vehicle follow the path you want?</p></div>
+  <figure class="m"><div class="mos"><img class="w2" src="assets/jupiter.jpg" width="1200" height="880" loading="lazy" alt="Plot of a transfer orbit from Earth to Jupiter around the Sun"><img src="assets/rotor-3d.jpg" width="900" height="860" loading="lazy" alt="3D plot of the load over a helicopter rotor disc"><img src="assets/rotor-map.jpg" width="900" height="860" loading="lazy" alt="Contour map of an angle in degrees over a helicopter rotor disc"></div><figcaption>Coursework: a trajectory to Jupiter, and a helicopter rotor in forward flight.</figcaption></figure>
+</section>
+
+<section class="row st r" data-n>
+  <div class="t"><span class="when">Research at CTTC</span><h2>Writing a wind tunnel in C++</h2>
+  <p>At CTTC, the university's heat and fluid flow lab, I wrote a 2D Navier–Stokes solver from scratch and checked it against three classic benchmarks. The swirls in the video are a real result: air passing a square cylinder.</p>
+  <p><a href="https://github.com/pablourioste/NavierStokesSolver">See the solver and its validation</a></p></div>
+  <figure class="m"><video src="assets/wake.mp4" poster="assets/wake.jpg" width="960" height="288" autoplay muted loop playsinline aria-label="Vortices shed behind a square cylinder"></video><img style="margin-top:12px" src="assets/heated.jpg" width="1300" height="301" loading="lazy" alt="Temperature in a box heated from one side, for four cases"><figcaption>Air behind a square cylinder, and the temperature in a box heated from one side. Both computed with my solver.</figcaption></figure>
+</section>
+
+<section class="row st" data-n>
+  <div class="t"><span class="when">2026, CIMNE with Singular Aircraft</span><h2>Finding the best route for an unmanned aircraft</h2>
+  <p>My bachelor's thesis is a flight planning optimiser: it finds the fastest or the cheapest trajectory around no-fly zones. The hard part is that the maths often gets lost, so I gave it a good first guess, a “warm start”.</p>
+  <div class="big"><b>8 of 8</b><span>test missions solved with the warm start, against 5 of 8 without it</span></div>
+  <p><a href="https://github.com/pablourioste/uavtraj-opt">Read the thesis and run the public code</a></p></div>
+  <figure class="m"><video src="assets/canyon.mp4" poster="assets/canyon.jpg" width="880" height="496" autoplay muted loop playsinline aria-label="A jet flies through a canyon along an optimised trajectory"></video><video style="margin-top:12px" src="assets/warmstart.mp4" poster="assets/warmstart.jpg" width="960" height="432" autoplay muted loop playsinline aria-label="The same mission solved from a straight line, which fails, and from a planned path, which works"></video><figcaption>A canyon run, and the same mission from two first guesses: the straight line gets stuck, the planned path finds the way. Solved with the public version; the jet is illustrative.</figcaption></figure>
+</section>
+
+<section class="row st r" data-n>
+  <div class="t"><span class="when">June 2026, Terrassa</span><h2>A two-stage rocket, on paper</h2>
+  <p>For a course on rockets I designed one from the ground up: motors, structure, fins, stability and parachutes, to carry a payload the size of a drinks can above 10 km.</p>
+  <div class="big"><b>16 km</b><span>simulated altitude of the two-stage design, against a target of 10 km</span></div></div>
+  <figure class="m plan"><svg viewBox="0 0 520 360" role="img" aria-label="Simulated flight: the upper stage climbs to 16 kilometres, above the 10 kilometre target"><g stroke="#4f69ad" stroke-width="1"><path d="M54 316H506"/><path d="M54 140H506" stroke-dasharray="4 6" stroke="#ff9a4d"/></g><path d="M54 316C96 190 150 36 296 34" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/><path d="M296 34C392 36 440 120 462 200" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.500" stroke-dasharray="3 9" stroke-linecap="round"/><circle cx="296" cy="34" r="7" fill="#ff9a4d"/><g fill="#dfe7f8" font-family="Barlow,sans-serif" font-size="19"><text x="312" y="28">16 km</text><text x="200" y="162" fill="#ffb27a">10 km target</text><text x="62" y="342">Launch</text></g></svg><img src="assets/rocket-plan.png" width="1719" height="194" alt="Side view of the two-stage rocket design"><figcaption>The real drawing of the design, under a sketch of its flight.</figcaption></figure>
+</section>
+
+<section class="row st" data-n>
+  <div class="t"><span class="when">Summer 2026, Sofia</span><h2>A month building a cube that refuses to fall</h2>
+  <p>At the Space Challenges programme, six of us built Armonia: a cube that stands on one corner using three spinning wheels, the same way satellites turn in orbit. I did the systems integration, the telemetry and the testing.</p>
+  <div class="big"><b>373 s</b><span>standing on one corner in our longest run</span></div>
+  <p>Most of the month looked like the last photo, at 22:29: a power supply, a half-built test rig and too many cables.</p>
+  <p><a href="https://github.com/NiccoloTonetto/Cubli-Space-challenge-2026">See how the team built it</a></p></div>
+  <figure class="m"><div class="mos"><img class="tl" src="assets/pablo.jpg" width="836" height="1045" loading="lazy" alt="Pablo working on a laptop in front of the cube, which balances on one corner"><img class="tl" src="assets/sofia.jpg" width="900" height="1200" loading="lazy" alt="Pablo outdoors in Sofia with a backpack"><video class="w2" src="assets/cubli-notebook.mp4" poster="assets/cubli-notebook.jpg" width="720" height="636" autoplay muted loop playsinline aria-label="The cube keeps its balance on a notebook while someone tilts it"></video><video class="sq" src="assets/cubli-spin.mp4" poster="assets/cubli-spin.jpg" width="560" height="628" autoplay muted loop playsinline aria-label="The cube turns on one corner"></video><img class="sq" src="assets/cubli-table.jpg" width="1200" height="900" loading="lazy" alt="The cube standing on one corner on a red table"><img class="w2" style="aspect-ratio:16/9" src="assets/bench.jpg" width="800" height="800" loading="lazy" alt="Work table with a power supply, a breadboard, wires and a laptop at 22:29"></div><figcaption>Tilt the notebook and the cube corrects itself.</figcaption></figure>
+</section>
+
+<section class="row st r" data-n>
+  <div class="t"><span class="when">November 2026, Barcelona</span><h2>One weekend looking for Mars on Earth</h2>
+  <p>For the NASA Space Apps Challenge, six of us made a map where you click a point on Mars or the Moon and get the places on Earth that resemble it most. I coordinated the team, the documentation and the pitch.</p>
+  <p>Jezero crater, where the Perseverance rover landed, has its best match in the desert of Niger.</p>
+  <p><a href="https://github.com/pablourioste/SpaceAnalogs">Explore the project</a></p></div>
+  <figure class="m"><div class="mos"><img class="w2" src="assets/spaceapps.jpg" width="1200" height="675" loading="lazy" alt="Laptop running the app beside a NASA Space Apps notebook and bottle"><img class="w2" src="assets/analogs.jpg" width="1512" height="795" loading="lazy" alt="Jezero crater on Mars beside its closest match on Earth, in Niger"><img class="w2" src="assets/route.jpg" width="1512" height="795" loading="lazy" alt="A route driven by the Perseverance rover beside the same kind of terrain in Bardenas Reales, Spain"></div><figcaption>Saturday, 22:24. Then the finished app: Mars on the left, its match on Earth on the right.</figcaption></figure>
+</section>
+
+<section class="row st" data-n>
+  <div class="t"><span class="when">20 November 2026, Barcelona</span><h2>Graduation day</h2>
+  <p>That day I graduated as an aerospace engineer, on stage with the friends I had spent four years with.</p></div>
+  <figure class="m"><img src="assets/graduation.jpg" width="1400" height="1050" loading="lazy" alt="Pablo and his friends on stage on graduation day, in blue sashes, with the audience behind them"></figure>
+</section>
+
+<section class="row st r" data-n>
+  <div class="t"><span class="when">Autumn 2026, master's at UPC</span><h2>Air, orbits and a delivery aircraft</h2>
+  <p>With my team I computed the aerodynamics of a delivery drone, from the pressure on its wing to the power it needs to cruise.</p>
+  <p>We also wrote another flow solver, and rebuilt the orbits of 18 navigation satellites from the data they broadcast.</p>
+  <p><a href="https://github.com/pablourioste/uav-aerodynamics">See the aircraft project</a></p></div>
+  <figure class="m"><div class="mos"><video class="w2" src="assets/aircraft.mp4" poster="assets/aircraft.jpg" width="1120" height="630" autoplay muted loop playsinline aria-label="A twin-engine aircraft with the pressure on its wing in colour and the vortices it leaves behind"></video><video class="sq" src="assets/shear.mp4" poster="assets/shear.jpg" width="640" height="640" autoplay muted loop playsinline aria-label="Two layers of fluid roll up into vortices"></video><video class="sq" src="assets/orbits.mp4" poster="assets/orbits.jpg" width="720" height="720" autoplay muted loop playsinline aria-label="Eighteen satellites moving in three orbital planes around the Earth"></video></div><figcaption>Top: the pressure we computed on the wing. Below: two layers of fluid rolling up, and the GLONASS satellites.</figcaption></figure>
+</section>
+
+<section class="row st" data-n>
+  <div class="t"><span class="when">December 2026, master's at UPC</span><h2>A rocket for two minutes without gravity</h2>
+  <p>Five of us designed a two-stage sounding rocket that carries an experiment to the edge of space and brings it back by parachute.</p>
+  <p>The program sizes the rocket, flies it and corrects itself until the mission works. Then it flies it thousands of times with small errors, to see what could go wrong.</p>
+  <div class="big"><b>120 s</b><span>of microgravity in the simulated flight, twice what the mission asked for</span></div>
+  <p><a href="https://github.com/pablourioste/sounding-rocket-design">See how the solver works</a></p></div>
+  <figure class="m"><div class="mos"><video class="w2" src="assets/flight.mp4" poster="assets/flight.jpg" width="1200" height="674" autoplay muted loop playsinline aria-label="Simulated flight to scale: up to 90 kilometres and back to the sea"></video><img class="tl" src="assets/rocket-standing.jpg" width="1200" height="2133" loading="lazy" alt="Render of the rocket standing"><img class="tl" src="assets/parachute.jpg" width="900" height="1125" loading="lazy" alt="Render of the capsule under its parachutes"><img class="w2" style="aspect-ratio:16/10" src="assets/splashdown.jpg" width="1200" height="914" loading="lazy" alt="Map of the Gulf of Cádiz with the points where the capsule lands in 5000 simulated flights"></div><figcaption>The flight to scale, renders by the team, and where the capsule would land in 5000 flights.</figcaption></figure>
+</section>
+
+<section class="row st r" data-n>
+  <div class="t"><span class="when">Now, alongside the master's</span><h2>A rocket that steers with its engine</h2>
+  <p>I plan to build a small rocket that stays upright by tilting its motor, called thrust vector control. What I know of optimal control has put the software first: that is where I'm working now, on the code that decides how much to tilt, and when.</p>
+  <p class="soon"><b>Coming soon</b>Bringing that software onto the real hardware, integrated from scratch.</p></div>
+  <figure class="m"><div class="mos"><div class="tvc tl"><svg viewBox="82 0 356 445" role="img" aria-label="Animated drawing: a rocket tips over, its motor tilts the other way and brings it back upright"><path d="M260 20V412" stroke="#7fb0ff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/><g class="tilt"><g class="gim"><path d="M-13 100L-20 128H20L13 100Z" fill="#5b6b8c"/><g class="fl"><path d="M-14 130C-22 162-8 196 0 220C8 196 22 162 14 130Z" fill="#ff8a3c"/><path d="M-7 130C-11 150-4 168 0 180C4 168 11 150 7 130Z" fill="#fff3d0"/></g></g><path d="M-22 98V-92Q-20-136 0-160Q20-136 22-92V98Z" fill="#fff"/><path d="M8-148Q20-130 22-92V98H8Z" fill="#cdd6e8"/><path d="M-22 40H22V54H-22ZM-22-70H22V-60H-22Z" fill="#17213f"/><circle r="8" fill="#ff9a4d" stroke="#17213f" stroke-width="3"/></g></svg></div><video class="tl" src="assets/studying.mp4" poster="assets/studying.jpg" width="640" height="800" autoplay muted loop playsinline aria-label="Pablo working at his desk with a laptop and a notebook"></video></div><figcaption>The idea: when the rocket tips one way, the motor tilts to push it back. For now it lives on my desk.</figcaption></figure>
+</section>
+<style>
+.soon{border-top:1.5px solid #6d86c4;padding-top:16px;margin-top:22px}.soon b{display:block;color:var(--fire);font-weight:600}
+.tvc,.plan{border-radius:10px;background:#0d1740}.tvc svg{display:block;width:100%;height:100%}.plan{padding:18px 20px}.plan svg{display:block;width:100%;height:auto}.plan img{background:none;border-radius:0;margin-top:6px}
+.tilt{animation:tl 5s ease-in-out infinite;transform:translate(260px,190px)}.gim{transform-origin:0 100px;animation:gm 5s ease-in-out infinite}
+@keyframes tl{0%,8%,100%{transform:translate(260px,190px) rotate(0)}22%{transform:translate(260px,190px) rotate(11deg)}42%{transform:translate(260px,190px) rotate(-5deg)}58%{transform:translate(260px,190px) rotate(2.5deg)}72%,92%{transform:translate(260px,190px) rotate(0)}}
+@keyframes gm{0%,10%,100%{transform:rotate(0)}26%{transform:rotate(-15deg)}42%{transform:rotate(8deg)}58%{transform:rotate(-4deg)}72%,92%{transform:rotate(0)}}
+</style>
+
+<style>
+.off{align-items:start;padding-bottom:110px}.off>div{display:grid;gap:18px}.off>div:last-child{grid-column:3}
+.off figure{margin:0}.off p{margin:0 0 8px;font-size:19px}.off h2{margin-bottom:6px!important}
+</style>
+<section class="row st off" id="off"><div><h2>Outside work</h2><p>I ski, play tennis and run, and I'm happiest with a mountain or the sea in front of me.</p>
+<figure><img src="assets/ski-ridge.jpg" width="1400" height="1050" loading="lazy" alt="Pablo and a friend on skis beside a snow fence, with clouds below them"></figure>
+<figure><img src="assets/peak.jpg" width="1400" height="788" loading="lazy" alt="Pablo on a summit with two lakes far below"></figure></div>
+<div><figure><img style="aspect-ratio:1;object-fit:cover;object-position:50% 78%" src="assets/tennis.jpg" width="1000" height="1333" loading="lazy" alt="Pablo on a clay tennis court under a red sunset"></figure>
+<figure><img src="assets/beach.jpg" width="1400" height="788" loading="lazy" alt="Four friends in turquoise water, far from the camera"></figure>
+<figure><img src="assets/ski-lift.jpg" width="1400" height="788" loading="lazy" alt="Pablo and a friend on a chairlift above the slopes"></figure></div></section>
+</main>
+
+<style>
+#next{position:relative;height:clamp(760px,92vh,940px);overflow:hidden;background:linear-gradient(#4a4a92,#8f6d9f 34%,#f0a07d 64%,#ffd9a0 80%)}
+#next svg.g{position:absolute;left:0;bottom:0;width:100%;height:56%}
+#next .w{position:relative;width:min(1200px,100%);margin:auto;padding:70px max(4vw,16px) 0;z-index:2}
+#next p{font-size:19px;margin-top:16px;max-width:44ch}#next h2{max-width:13ch;font-size:clamp(36px,4.8vw,58px)}
+#next .w>div{width:min(43%,480px)}
+#pad{position:absolute;left:50%;bottom:118px;width:190px;height:10px;margin-left:-95px;border-radius:3px;background:#5a6078;box-shadow:0 6px 0 #353a52}
+@media(max-width:860px){#next .w{padding-left:62px}#next .w>div{width:auto}#pad{width:120px;margin-left:-60px;left:72px}}
+footer{position:relative;margin-top:-2px;background:#1b1c38;padding:56px max(4vw,16px) 64px}footer>div{width:min(1130px,100%);margin:auto}
+footer p{color:var(--soft);margin-top:12px}
+</style>
+<section id="next">
+  <svg class="g" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="930" cy="205" r="62" fill="#fff1c9"/><path d="M0 250C120 205 220 232 330 196S560 246 690 214S930 262 1050 212S1160 226 1200 208V460H0Z" fill="#c77f86"/><path d="M0 300C140 262 260 306 400 270S700 316 860 280S1090 306 1200 268V460H0Z" fill="#7d5583"/><path d="M0 344C200 322 420 352 640 336S1020 350 1200 330V460H0Z" fill="#33305e"/><path d="M0 460V398H1200V460Z" fill="#1b1c38"/></svg>
+  <div class="w"><div><h2>Next: landing for real</h2><p>A rocket that comes back has to work out its path to the ground while it falls, with little fuel and one chance. It is a close relative of the problem in my thesis, and the one I want to spend my career on.</p></div></div>
+  <div id="pad"></div>
+</section>
+<footer id="contact"><div><h2>Working on something that has to land?</h2><p>I'd like to hear about it.</p>
+<div class="go"><a class="one" href="https://www.linkedin.com/in/pablo-urioste-alarc%C3%B3n-239804235">Write to me on LinkedIn</a><a href="https://github.com/pablourioste">See my code on GitHub</a><a href="projects.html">All my projects</a></div></div></footer>
+
+<script>{
+const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)');
+const sky=$('#sky'),plan=$('#plan'),done=$('#done'),nodes=$('#nodes'),stars=$('#stars'),rk=$('#rk'),body=$('#body'),sc=$('#sc'),alt=$('#alt b'),pad=$('#pad'),main=$('main'),next=$('#next');
+document.body.append(rk);                       // above both the sky and the landing
+const over=document.createElementNS(NS,'svg');  // the last stretch, drawn over the dawn
+over.setAttribute('aria-hidden','true');over.style.cssText='position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible';
+document.body.append(over);over.append(plan,done,nodes);document.body.style.position='relative';
+let T=[],padY=0,len=0,small=false;
+const top0=e=>{const a=e.getBoundingClientRect(),b=document.body.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
+function build(){
+  const W=document.body.clientWidth;small=W<=860;
+  const x0=small?34:W/2,k=small?9:36,p=top0(pad),P=[[x0,top0(main).y+(small?20:-10)]];
+  document.querySelectorAll('[data-n]').forEach((s,i)=>{const r=top0(s),t=top0(s.querySelector('.when'));P.push([x0+(i%2?-k:k),small?t.y+14:r.y+r.h/2])});
+  padY=p.y;const s=small?.62:1.12,h=47*s,px=p.x+p.w/2;
+  P.push([x0+(small?4:-20),padY-(small?330:420)],[px,padY-h]);
+  let d=`M${P[0]}`;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,e]=P[i],m=(b+e)/2;d+=`C${a} ${m} ${c} ${m} ${c} ${e}`}
+  const F=top0(document.querySelector('footer'));over.style.height=Math.floor(F.y+F.h-4)+'px';plan.setAttribute('d',d);done.setAttribute('d',d);len=done.getTotalLength();done.style.strokeDasharray=len;
+  T=[];for(let i=0;i<=700;i++){const q=done.getPointAtLength(len*i/700);T.push([q.y,q.x,len*i/700])}
+  nodes.innerHTML=P.slice(1,-2).map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${small?6:8}" fill="#0b1433" stroke="#7fb0ff" stroke-width="3"/>`).join('');
+  sc.setAttribute('transform',`scale(${s})`);
+  const H=main.offsetHeight;let u='';for(let i=0,r=9;i<(small?110:230);i++){r=(r*16807)%2147483647;const a=r/2147483647;r=(r*16807)%2147483647;const b=(r/2147483647)**1.7;u+=`<circle cx="${(a*W).toFixed()}" cy="${(20+b*H*.8).toFixed()}" r="${(.7+(i%4)*.3).toFixed(1)}" fill="#fff" opacity="${(.85-b*.7).toFixed(2)}"/>`}
+  stars.innerHTML=u;move();
+}
+function move(){
+  const S=scrollY,vh=innerHeight,M=Math.max(1,document.documentElement.scrollHeight-vh),h=47*(small?.62:1.12),base=S+vh*(small?.42:.46);
+  const e=Math.min(1,Math.max(0,(S/M-.86)/.12)),y=Math.min(padY-h,base+Math.max(0,padY-(M+vh*.46)+40)*e*e);
+  let i=0,j=T.length-1;while(j-i>1){const m=(i+j)>>1;T[m][0]<y?i=m:j=m}
+  const[a,b]=[T[i],T[j]],f=b[0]>a[0]?Math.min(1,Math.max(0,(y-a[0])/(b[0]-a[0]))):1,x=a[1]+(b[1]-a[1])*f,l=a[2]+(b[2]-a[2])*f;
+  const land=y>=padY-h-1,n=T[Math.min(T.length-1,j+2)],o=T[Math.max(0,i-2)],ang=land?0:Math.atan2(o[1]-n[1],n[0]-o[0])*57.3;
+  body.setAttribute('transform',`translate(${x},${Math.max(y,T[0][0])}) rotate(${ang.toFixed(1)})`);
+  done.style.strokeDashoffset=len-l;body.classList.toggle('down',land||padY-h-y<150);
+  const km=100*Math.max(0,(padY-h-y)/(padY-h-T[0][0]-vh*.46));alt.textContent=land?'landed':km>=1?Math.min(100,Math.round(km))+' km':Math.round(km*1000/50)*50+' m';
+}
+let w=0;addEventListener('scroll',()=>{if(!w){w=1;requestAnimationFrame(()=>{w=0;move()})}},{passive:true});
+const ro=new ResizeObserver(build);ro.observe(document.body);addEventListener('load',build);document.fonts?.ready.then(build);build();
+const io=new IntersectionObserver(L=>L.forEach(({target:v,isIntersecting:on})=>{if(calm.matches||v.dataset.off)return;on?v.play().catch(()=>{v.controls=true}):v.pause()}),{rootMargin:'120px'});
+document.querySelectorAll('video').forEach(v=>{if(calm.matches){v.autoplay=false;v.pause();v.controls=true}v.title='Click to pause or play';v.onclick=()=>{if(v.controls)return;v.paused?(delete v.dataset.off,v.play()):(v.dataset.off=1,v.pause())};io.observe(v)});
+}</script>
+<style>
+@media(max-width:860px){.row{display:block;padding-left:62px}.hero{padding-top:34px}.hero .ph{margin-top:34px;width:100%}.st .m{margin-top:24px;width:100%!important}.big b{font-size:52px}.off>div+div{margin-top:18px}#next{height:900px;background:linear-gradient(#4a4a92,#6c5a98 48%,#f0a07d 70%,#ffd9a0 82%)}}
+</style>
+<style>
+main img{cursor:zoom-in}dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}dialog::backdrop{background:rgba(4,8,20,.9)}
+dialog img{width:auto;height:auto;max-width:94vw;max-height:92vh;cursor:zoom-out}
+</style>
+<dialog id="big" aria-label="Photo"><img alt=""></dialog>
+<script>{
+const d=document.getElementById('big'),p=d.firstElementChild;
+document.querySelectorAll('main img').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');const o=()=>{p.src=i.currentSrc||i.src;p.alt=i.alt;d.showModal()};i.onclick=o;i.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}}});
+d.onclick=()=>d.close();
+}</script>
+</body>
+</html>
