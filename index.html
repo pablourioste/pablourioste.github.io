@@ -26,7 +26,7 @@ img,video{display:block;width:100%;height:auto;border-radius:10px;background:#11
 :focus-visible{outline:3px solid var(--fire);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/contact.css">
+<link rel="stylesheet" href="assets/contact.css?v=2">
 </head>
 <body>
 
@@ -220,6 +220,7 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
 </section>
 <footer id="contact"><div class="cw">
 <div class="ct"><h2>Write me a letter</h2><p>A collaboration, a job, a research position, or a question about something you saw here. It comes straight to my inbox.</p>
+<p class="via">Letters travel through Web3Forms, and I only use your email to answer you.</p>
 <ul class="mails" id="mails"></ul>
 <noscript><p>pb.urioste4 (at) gmail.com</p></noscript>
 <div class="go"><a href="https://www.linkedin.com/in/pablo-urioste-alarc%C3%B3n-239804235">LinkedIn</a><a href="https://github.com/pablourioste">GitHub</a><a href="projects.html">All my projects</a></div></div>
@@ -302,6 +303,6 @@ const d=document.getElementById('big'),p=d.firstElementChild;
 document.querySelectorAll('main img').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');const o=()=>{p.src=i.currentSrc||i.src;p.alt=i.alt;d.showModal()};i.onclick=o;i.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}}});
 d.onclick=()=>d.close();
 }</script>
-<script src="assets/contact.js"></script>
+<script src="assets/contact.js?v=2"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
    Direct delivery: put the access keys of web3forms.com here, one for each inbox. They are public by design.
    With no keys, the finished letter is handed to the visitor's own mail. */
 {
-const KEYS=[];
+const KEYS=['76b29def-2316-4f57-b08b-cb3ec10108ec'];
 const TO=[['pb.urioste4','gmail.com','Personal'],['pablo.urioste','estudiantat.upc.edu','University']].map(([a,b,c])=>[a+'@'+b,c]);
 const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const stage=$('#stage'),env=$('#env'),flap=$('#flap'),seal=$('#seal'),stamp=$('#stamp'),letter=$('#letter'),fold=$('#fold'),after=$('#after'),opener=$('.opener'),moto=$('#moto'),road=$('#road'),err=$('#err'),pocket=$('.pocket');
@@ -41,7 +41,7 @@ const links=f=>{const s=encodeURIComponent(`${f.reason}, from ${f.name.trim()}`)
   gmail:`https://mail.google.com/mail/?view=cm&fs=1&to=${a},${c}&su=${s}&body=${b}`,outlook:`https://outlook.live.com/mail/0/deeplink/compose?to=${a},${c}&subject=${s}&body=${b}`,app:`mailto:${a},${c}?subject=${s}&body=${b}`}};
 async function direct(f){
   if(!KEYS.length)return false;
-  try{const r=await Promise.all(KEYS.map(k=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:k,subject:`${f.reason}, from ${f.name.trim()}`,from_name:f.name.trim(),name:f.name.trim(),email:f.email.trim(),replyto:f.email.trim(),reason:f.reason,message:f.message.trim()})}).then(r=>r.ok).catch(()=>false)));return r.some(Boolean)}catch{return false}
+  try{const r=await Promise.all(KEYS.map(k=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:k,subject:`${f.reason}, from ${f.name.trim()}`,from_name:f.name.trim(),name:f.name.trim(),email:f.email.trim(),replyto:f.email.trim(),reason:f.reason,message:f.message.trim()})}).then(async r=>r.ok&&(await r.json()).success===true).catch(()=>false)));return r.some(Boolean)}catch{return false}
 }
 
 async function foldIt(){
