@@ -3,7 +3,7 @@
    With no keys, the finished letter is handed to the visitor's own mail. */
 {
 const KEYS=[];
-const TO=[['pb.urioste4','gmail.com','Personal, the one I read first'],['pablo.urioste','estudiantat.upc.edu','University']].map(([a,b,c])=>[a+'@'+b,c]);
+const TO=[['pb.urioste4','gmail.com','Personal'],['pablo.urioste','estudiantat.upc.edu','University']].map(([a,b,c])=>[a+'@'+b,c]);
 const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const stage=$('#stage'),env=$('#env'),flap=$('#flap'),seal=$('#seal'),stamp=$('#stamp'),letter=$('#letter'),fold=$('#fold'),after=$('#after'),opener=$('.opener'),moto=$('#moto'),road=$('#road'),err=$('#err'),pocket=$('.pocket');
 const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
