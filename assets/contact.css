@@ -34,4 +34,4 @@
 @media(max-width:860px){#contact .cw{grid-template-columns:minmax(0,1fr)}#contact .ct{position:static}.stage{min-height:640px}.two{grid-template-columns:1fr;gap:10px}.letter{width:94%}#moto{width:150px}}
 @media(prefers-reduced-motion:reduce){#moto.go .wh,#moto.go .bd{animation:none}}
 
-.ct p.via{font-size:14.5px;color:#93a3c8;margin-top:10px}
+#contact .ct p.via{font-size:14.5px;color:#93a3c8;margin-top:10px}
