@@ -26,6 +26,7 @@ img,video{display:block;width:100%;height:auto;border-radius:10px;background:#11
 :focus-visible{outline:3px solid var(--fire);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/contact.css">
 </head>
 <body>
 
@@ -34,9 +35,9 @@ nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:22px;pad
 nav a{text-decoration:none;color:var(--soft);padding:12px 0}nav a:hover{color:#fff}
 nav .me{font:700 20px "Barlow Semi Condensed",Barlow,sans-serif;color:#fff;margin-right:auto}
 #alt{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}#alt b{color:#fff;font-weight:600;display:inline-block;min-width:3.6em;text-align:right}
-@media(max-width:700px){nav .x{display:none}}
+@media(max-width:700px){nav .x,#alt{display:none}}
 </style>
-<nav aria-label="Main"><a class="me" href="#top">Pablo Urioste</a><a class="x" href="#path">Path</a><a href="projects.html">Projects</a><a class="x" href="#off">Outside work</a><a class="x" href="#contact">Contact</a><span id="alt" aria-hidden="true">Altitude <b>100 km</b></span></nav>
+<nav aria-label="Main"><a class="me" href="#top">Pablo Urioste</a><a class="x" href="#path">Path</a><a href="projects.html">Projects</a><a class="x" href="#off">Outside work</a><a href="#contact">Contact</a><span id="alt" aria-hidden="true">Altitude <b>100 km</b></span></nav>
 
 <style>
 main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52%,#263579 80%,#4a4a92 100%)}
@@ -99,7 +100,7 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
   <div class="big"><b>3.8 years</b><span>from Earth to Jupiter, on the trajectory we chose</span></div>
   <p>The hard part is arriving slowly enough. Instead of burning fuel, the probe passes Ganymede six times and lets the moon shorten its orbit. Then five burns bring it down to Europa, where there is no air for a parachute.</p>
   <p>We also worked out the masses, the power, the radio link and the plan for 21 days on the ice.</p>
-  <p><a href="https://github.com/pablourioste/europa-life-finder">Follow the mission from launch to landing</a></p></div>
+  <p><a href="projects/europa-life-finder.html">Follow the mission from launch to landing</a></p></div>
   <figure class="m"><div class="mos"><video class="w2" src="assets/europa-transfer.mp4" poster="assets/europa-transfer.jpg" width="1200" height="676" autoplay muted loop playsinline aria-label="A probe leaves Earth in November 2038 and meets Jupiter in August 2042"></video><img class="w2" src="assets/europa-window.jpg" width="1200" height="676" loading="lazy" alt="Map of launch and arrival dates coloured by the energy each trip needs, with the chosen launch on 10 November 2038"><video class="sq" src="assets/europa-tour.mp4" poster="assets/europa-tour.jpg" width="720" height="720" autoplay muted loop playsinline aria-label="The orbit of the probe around Jupiter shrinks with each encounter with Ganymede"></video><video class="sq" src="assets/europa-landing.mp4" poster="assets/europa-landing.jpg" width="720" height="720" autoplay muted loop playsinline aria-label="Five braking burns around Europa, then the descent to the ice"></video></div><figcaption>The trip to Jupiter, the map we used to choose the launch date, the six flybys of Ganymede and the landing.</figcaption>
   <p class="cr">With Marc Antich, Martí Esquerda, Ashley Fernández, Itziar González and Flàvia Torra.</p></figure>
 </section>
@@ -107,7 +108,7 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
 <section class="row st" data-n>
   <div class="t"><span class="when">Research at CTTC</span><h2>Writing a wind tunnel in C++</h2>
   <p>At CTTC, the university's heat and fluid flow lab, I wrote a 2D Navier–Stokes solver from scratch and checked it against three classic benchmarks. The swirls in the video are a real result: air passing a square cylinder.</p>
-  <p><a href="https://github.com/pablourioste/NavierStokesSolver">See the solver and its validation</a></p></div>
+  <p><a href="projects/navier-stokes.html">See the solver and its validation</a></p></div>
   <figure class="m"><video src="assets/wake.mp4" poster="assets/wake.jpg" width="960" height="288" autoplay muted loop playsinline aria-label="Vortices shed behind a square cylinder"></video><img style="margin-top:12px" src="assets/heated.jpg" width="1300" height="301" loading="lazy" alt="Temperature in a box heated from one side, for four cases"><figcaption>Air behind a square cylinder, and the temperature in a box heated from one side. Both computed with my solver.</figcaption></figure>
 </section>
 
@@ -115,7 +116,7 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
   <div class="t"><span class="when">2026, CIMNE with Singular Aircraft</span><h2>Finding the best route for an unmanned aircraft</h2>
   <p>My bachelor's thesis is a flight planning optimiser: it finds the fastest or the cheapest trajectory around no-fly zones. The hard part is that the maths often gets lost, so I gave it a good first guess, a “warm start”.</p>
   <div class="big"><b>8 of 8</b><span>test missions solved with the warm start, against 5 of 8 without it</span></div>
-  <p><a href="https://github.com/pablourioste/uavtraj-opt">Read the thesis and run the public code</a></p></div>
+  <p><a href="projects/uav-trajectories.html">See when the trick works, and when it does not</a></p></div>
   <figure class="m"><video src="assets/canyon.mp4" poster="assets/canyon.jpg" width="880" height="496" autoplay muted loop playsinline aria-label="A jet flies through a canyon along an optimised trajectory"></video><video style="margin-top:12px" src="assets/warmstart.mp4" poster="assets/warmstart.jpg" width="960" height="432" autoplay muted loop playsinline aria-label="The same mission solved from a straight line, which fails, and from a planned path, which works"></video><figcaption>A canyon run, and the same mission from two first guesses: the straight line gets stuck, the planned path finds the way. Solved with the public version; the jet is illustrative.</figcaption></figure>
 </section>
 
@@ -131,7 +132,7 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
   <p>At the Space Challenges programme, six of us built Armonia: a cube that stands on one corner using three spinning wheels, the same way satellites turn in orbit. I did the systems integration, the telemetry and the testing.</p>
   <div class="big"><b>373 s</b><span>standing on one corner in our longest run</span></div>
   <p>Most of the month looked like the last photo, at 22:29: a power supply, a half-built test rig and too many cables.</p>
-  <p><a href="https://github.com/NiccoloTonetto/Cubli-Space-challenge-2026">See how the team built it</a></p></div>
+  <p><a href="projects/cubli.html">See how the team built it</a></p></div>
   <figure class="m"><div class="mos"><img class="tl" src="assets/pablo.jpg" width="836" height="1045" loading="lazy" alt="Pablo working on a laptop in front of the cube, which balances on one corner"><img class="tl" src="assets/sofia.jpg" width="900" height="1200" loading="lazy" alt="Pablo outdoors in Sofia with a backpack"><video class="w2" src="assets/cubli-notebook.mp4" poster="assets/cubli-notebook.jpg" width="720" height="636" autoplay muted loop playsinline aria-label="The cube keeps its balance on a notebook while someone tilts it"></video><video class="sq" src="assets/cubli-spin.mp4" poster="assets/cubli-spin.jpg" width="560" height="628" autoplay muted loop playsinline aria-label="The cube turns on one corner"></video><img class="sq" src="assets/cubli-table.jpg" width="1200" height="900" loading="lazy" alt="The cube standing on one corner on a red table"><img class="w2" style="aspect-ratio:16/9" src="assets/bench.jpg" width="800" height="800" loading="lazy" alt="Work table with a power supply, a breadboard, wires and a laptop at 22:29"></div><figcaption>Tilt the notebook and the cube corrects itself. With Athanasia Nikolova, Andrea Liang, Deyan Nikolaev Vlaev, Niccolò Tonetto and Suvanna Viriyanti Wu.</figcaption></figure>
 </section>
 
@@ -139,7 +140,7 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
   <div class="t"><span class="when">November 2026, Barcelona</span><h2>One weekend looking for Mars on Earth</h2>
   <p>For the NASA Space Apps Challenge, six of us made a map where you click a point on Mars or the Moon and get the places on Earth that resemble it most. I coordinated the team, the documentation and the pitch.</p>
   <p>Jezero crater, where the Perseverance rover landed, has its best match in the desert of Niger.</p>
-  <p><a href="https://github.com/pablourioste/SpaceAnalogs">Explore the project</a></p></div>
+  <p><a href="projects/mars-on-earth.html">Explore the project</a></p></div>
   <figure class="m"><div class="mos"><img class="w2" src="assets/spaceapps.jpg" width="1200" height="675" loading="lazy" alt="Laptop running the app beside a NASA Space Apps notebook and bottle"><img class="w2" src="assets/analogs.jpg" width="1512" height="795" loading="lazy" alt="Jezero crater on Mars beside its closest match on Earth, in Niger"><img class="w2" src="assets/route.jpg" width="1512" height="795" loading="lazy" alt="A route driven by the Perseverance rover beside the same kind of terrain in Bardenas Reales, Spain"></div><figcaption>Saturday, 22:24. Then the finished app: Mars on the left, its match on Earth on the right. With Adrià Solà, Martí Esquerda, Angel Raya, Marc Antich and Miquel Paris.</figcaption></figure>
 </section>
 
@@ -153,7 +154,7 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
   <div class="t"><span class="when">Autumn 2026, master's at UPC</span><h2>Air, orbits and a delivery aircraft</h2>
   <p>With my team I computed the aerodynamics of a delivery drone, from the pressure on its wing to the power it needs to cruise.</p>
   <p>We also wrote another flow solver, and rebuilt the orbits of 18 navigation satellites from the data they broadcast.</p>
-  <p><a href="https://github.com/pablourioste/uav-aerodynamics">See the aircraft project</a></p></div>
+  <p><a href="projects/delivery-drone.html">See the aircraft project</a></p></div>
   <figure class="m"><div class="mos"><video class="w2" src="assets/aircraft.mp4" poster="assets/aircraft.jpg" width="1120" height="630" autoplay muted loop playsinline aria-label="A twin-engine aircraft with the pressure on its wing in colour and the vortices it leaves behind"></video><video class="sq" src="assets/shear.mp4" poster="assets/shear.jpg" width="640" height="640" autoplay muted loop playsinline aria-label="Two layers of fluid roll up into vortices"></video><video class="sq" src="assets/orbits.mp4" poster="assets/orbits.jpg" width="720" height="720" autoplay muted loop playsinline aria-label="Eighteen satellites moving in three orbital planes around the Earth"></video></div><figcaption>Top: the pressure we computed on the wing. Below: two layers of fluid rolling up, and the GLONASS satellites. With Marc Antich, Martí Esquerda and Iván Aguilar.</figcaption></figure>
 </section>
 
@@ -162,7 +163,7 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
   <p>Five of us designed a two-stage sounding rocket that carries an experiment to the edge of space and brings it back by parachute.</p>
   <p>The program sizes the rocket, flies it and corrects itself until the mission works. Then it flies it thousands of times with small errors, to see what could go wrong.</p>
   <div class="big"><b>120 s</b><span>of microgravity in the simulated flight, twice what the mission asked for</span></div>
-  <p><a href="https://github.com/pablourioste/sounding-rocket-design">See how the solver works</a></p></div>
+  <p><a href="projects/sounding-rocket.html">See how the solver works</a></p></div>
   <figure class="m"><div class="mos"><video class="w2" src="assets/flight.mp4" poster="assets/flight.jpg" width="1200" height="674" autoplay muted loop playsinline aria-label="Simulated flight to scale: up to 90 kilometres and back to the sea"></video><img class="tl" src="assets/rocket-standing.jpg" width="1200" height="2133" loading="lazy" alt="Render of the rocket standing"><img class="tl" src="assets/parachute.jpg" width="900" height="1125" loading="lazy" alt="Render of the capsule under its parachutes"><img class="w2" style="aspect-ratio:16/10" src="assets/splashdown.jpg" width="1200" height="914" loading="lazy" alt="Map of the Gulf of Cádiz with the points where the capsule lands in 5000 simulated flights"></div><figcaption>The flight to scale, renders by the team, and where the capsule would land in 5000 flights. With Marc Antich, Martí Esquerda, Angel Raya and Adrià Solà.</figcaption></figure>
 </section>
 
@@ -172,7 +173,7 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
   <p>Then it flies it, makes it lighter, and shows where it could land. It also designs the control for a motor that tilts and writes the program for the board.</p>
   <div class="big"><b>4.8 %</b><span>average error in altitude, against 13 real rockets that flew</span></div>
   <p>It runs in the browser, in English, Catalan and Spanish.</p>
-  <div class="go"><a class="one" href="https://pablourioste.github.io/rocket-designer/">Design a rocket</a><a href="https://github.com/pablourioste/rocket-designer">See how it works</a></div></div>
+  <div class="go"><a class="one" href="https://pablourioste.github.io/rocket-designer/">Design a rocket</a><a href="projects/rocket-designer.html">See how it works</a></div></div>
   <figure class="m"><div class="mos"><video class="w2" src="assets/rocket-designer.mp4" poster="assets/rocket-designer.jpg" width="1200" height="674" autoplay muted loop playsinline aria-label="A two-stage rocket climbs to 10 kilometres, drops its first stage and comes down under a parachute, beside a plot of its path"></video><img class="w2" src="assets/landing-map.jpg" width="960" height="540" loading="lazy" alt="Map of Alcolea de Cinca with the landing points of 5000 simulated flights; those on buildings are in red"></div><figcaption>A flight to 10 km in the app, and where 5000 flights would land. In red, the ones that fall on buildings. Map data © OpenStreetMap contributors, OpenFreeMap.</figcaption></figure>
 </section>
 
@@ -211,16 +212,44 @@ main{position:relative;background:linear-gradient(#070c1f,#0b1433 18%,#142257 52
 #next .w>div{width:min(43%,480px)}
 #pad{position:absolute;left:50%;bottom:118px;width:190px;height:10px;margin-left:-95px;border-radius:3px;background:#5a6078;box-shadow:0 6px 0 #353a52}
 @media(max-width:860px){#next .w{padding-left:62px}#next .w>div{width:auto}#pad{width:120px;margin-left:-60px;left:72px}}
-footer{position:relative;margin-top:-2px;background:#1b1c38;padding:56px max(4vw,16px) 64px}footer>div{width:min(1130px,100%);margin:auto}
-footer p{color:var(--soft);margin-top:12px}
 </style>
 <section id="next">
   <svg class="g" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="930" cy="205" r="62" fill="#fff1c9"/><path d="M0 250C120 205 220 232 330 196S560 246 690 214S930 262 1050 212S1160 226 1200 208V460H0Z" fill="#c77f86"/><path d="M0 300C140 262 260 306 400 270S700 316 860 280S1090 306 1200 268V460H0Z" fill="#7d5583"/><path d="M0 344C200 322 420 352 640 336S1020 350 1200 330V460H0Z" fill="#33305e"/><path d="M0 460V398H1200V460Z" fill="#1b1c38"/></svg>
   <div class="w"><div><h2>Next: landing for real</h2><p>A rocket that comes back has to work out its path to the ground while it falls, with little fuel and one chance. It is a close relative of the problem in my thesis, and the one I want to spend my career on.</p></div></div>
   <div id="pad"></div>
 </section>
-<footer id="contact"><div><h2>Working on something that has to land?</h2><p>I'd like to hear about it.</p>
-<div class="go"><a class="one" href="https://www.linkedin.com/in/pablo-urioste-alarc%C3%B3n-239804235">Write to me on LinkedIn</a><a href="https://github.com/pablourioste">See my code on GitHub</a><a href="projects.html">All my projects</a></div></div></footer>
+<footer id="contact"><div class="cw">
+<div class="ct"><h2>Write me a letter</h2><p>A collaboration, a job, a research position, or a question about something you saw here. It lands in my inbox and I answer myself.</p>
+<ul class="mails" id="mails"></ul>
+<noscript><p>pb.urioste4 (at) gmail.com</p></noscript>
+<div class="go"><a href="https://www.linkedin.com/in/pablo-urioste-alarc%C3%B3n-239804235">LinkedIn</a><a href="https://github.com/pablourioste">GitHub</a><a href="projects.html">All my projects</a></div></div>
+<div class="stage" id="stage">
+  <div class="opener"><button type="button" id="open">Open the envelope</button></div>
+  <form class="letter" id="letter" novalidate inert>
+    <b class="hi">Hi Pablo,</b>
+    <fieldset><legend>I'm writing about</legend><div class="why">
+      <label><input type="radio" name="reason" value="A collaboration" checked><span>A collaboration</span></label><label><input type="radio" name="reason" value="A job or research position"><span>A job or research</span></label><label><input type="radio" name="reason" value="One of your projects"><span>A project of yours</span></label><label><input type="radio" name="reason" value="Just saying hi"><span>Just saying hi</span></label></div></fieldset>
+    <textarea name="message" aria-label="Your message" required placeholder="Tell me what you have in mind"></textarea>
+    <div class="two"><div><label class="f" for="cn">Your name</label><input id="cn" type="text" name="name" autocomplete="name" required></div><div><label class="f" for="ce">Your email, so I can answer</label><input id="ce" type="email" name="email" autocomplete="email" required></div></div>
+    <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="err" role="alert"></p><button class="send" type="submit">Seal it and send</button>
+  </form>
+  <div class="fold" id="fold" aria-hidden="true"><i class="f2"></i><i class="f3"></i><i class="f1"></i></div>
+  <div class="env click" id="env"><div class="back"></div>
+    <div class="pocket"><svg viewBox="0 0 520 278" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L262 168L520 0V278H0Z" fill="#eef2fc"/><path d="M0 278L214 138Q262 112 306 138L520 278Z" fill="#dfe6f7"/><path d="M0 0L262 168L520 0" fill="none" stroke="#b6c2e2" stroke-width="2"/><g id="edge"></g></svg></div>
+    <div class="flap" id="flap"><svg viewBox="0 0 520 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H520L282 162Q260 176 238 162Z" fill="#f6f8fe"/><path d="M0 0L238 162Q260 176 282 162L520 0" fill="none" stroke="#b6c2e2" stroke-width="2"/></svg></div>
+    <svg class="seal" id="seal" viewBox="0 0 66 66" aria-hidden="true"><path d="M33 2C42 1 47 7 54 11S65 24 63 34S58 50 50 57S34 65 24 62S5 52 3 40S4 20 12 12S24 3 33 2Z" fill="#c9491a"/><circle cx="33" cy="33" r="21" fill="#b23d12"/><path d="M33 17Q41 25 40 40H26Q25 25 33 17ZM26 33L20 43H26ZM40 33L46 43H40ZM29 42H37L33 51Z" fill="#ffd9b8"/></svg>
+    <svg class="stamp" id="stamp" viewBox="0 0 54 66" aria-hidden="true"><path d="M0 0H54V66H0Z" fill="#fff" stroke="#b6c2e2" stroke-dasharray="4 3" stroke-width="2"/><path d="M5 5H49V61H5Z" fill="#1d2f78"/><circle cx="38" cy="17" r="5" fill="#ffd9a0"/><path d="M27 18Q36 28 34 45H20Q18 28 27 18ZM20 38L13 48H20ZM34 38L41 48H34Z" fill="#fff"/><path d="M23 47H31L27 57Z" fill="#ff9a4d"/></svg>
+  </div>
+  <div class="after" id="after" role="status"></div>
+</div></div>
+<div id="road" aria-hidden="true"><svg class="hills" viewBox="0 0 1200 112" preserveAspectRatio="none"><path d="M0 112V66C140 30 240 58 380 40S640 74 800 44S1060 60 1200 30V112Z" fill="#1a2250"/><path d="M0 112V88C180 62 320 92 520 74S900 96 1200 68V112Z" fill="#111840"/></svg>
+<svg id="moto" viewBox="0 0 230 172"><g class="bd"><g class="lid"><path d="M16 46H82V54H16Z" fill="#dfe6f7"/></g><path d="M18 54H80V98H18Z" fill="#f6f8fe"/><path d="M28 64H70V88H28Z" fill="#fff" stroke="#3987e5" stroke-width="3"/><path d="M28 64L49 79L70 64" fill="none" stroke="#3987e5" stroke-width="3"/><path d="M14 98H118V106H14Z" fill="#46536b"/>
+<path d="M88 92Q92 54 112 46Q128 42 132 58L128 82L150 84Q156 86 154 94L106 100Z" fill="#3987e5"/><path d="M116 92L150 90L160 118L176 120V130H150L138 106L112 108Z" fill="#26345f"/><path d="M124 58L158 74L168 68" fill="none" stroke="#2c6fc4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="126" cy="28" r="20" fill="#f6f8fe"/><path d="M128 18H146Q148 30 142 36H128Q122 28 128 18Z" fill="#17213f"/><path d="M107 24Q112 9 126 8V13Q115 15 112 26Z" fill="#ff9a4d"/>
+<path d="M26 106H116Q124 128 142 130H168Q172 96 162 66L172 62Q190 96 194 132L180 142H92Q84 112 56 112Q36 112 24 128Q16 114 26 106Z" fill="#ff8a3c"/><path d="M156 62L176 56L179 64L160 71Z" fill="#17213f"/><path d="M172 78L186 74L190 86L178 90Z" fill="#fff3d0"/><path d="M182 118Q202 104 216 122L210 128Q198 116 186 130Z" fill="#d9601c"/></g>
+<g class="wh"><circle cx="56" cy="144" r="24" fill="#17213f"/><circle cx="56" cy="144" r="12" fill="#b9c6e2"/><path d="M56 133V155M45 144H67" stroke="#46536b" stroke-width="3"/></g><g class="wh"><circle cx="196" cy="144" r="24" fill="#17213f"/><circle cx="196" cy="144" r="12" fill="#b9c6e2"/><path d="M196 133V155M185 144H207" stroke="#46536b" stroke-width="3"/></g></svg></div>
+</footer>
 
 <script>{
 const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -273,5 +302,6 @@ const d=document.getElementById('big'),p=d.firstElementChild;
 document.querySelectorAll('main img').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');const o=()=>{p.src=i.currentSrc||i.src;p.alt=i.alt;d.showModal()};i.onclick=o;i.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}}});
 d.onclick=()=>d.close();
 }</script>
+<script src="assets/contact.js"></script>
 </body>
 </html>

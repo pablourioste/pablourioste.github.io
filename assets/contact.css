@@ -1,0 +1,35 @@
+#contact{position:relative;overflow:hidden;margin-top:-2px;padding:clamp(48px,6vw,84px) max(4vw,16px) 0;background:linear-gradient(#1b1c38,#151a3a 70%,#101634)}
+#contact .cw{width:min(1130px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px clamp(28px,6vw,90px);align-items:start}
+#contact .ct{position:sticky;top:96px}#contact .ct p{color:#b9c6e2;font-size:19px;margin-top:16px;max-width:42ch}
+.mails{list-style:none;padding:0;margin:26px 0 0;font-size:17px}.mails li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid #33457f}.mails li:first-child{border-top:1px solid #33457f}.mails a{overflow-wrap:anywhere}.mails small{flex-basis:100%;font-size:14.5px;color:#93a3c8}
+.mails button{margin-left:auto;font:500 15px Barlow,sans-serif;color:#b9c6e2;background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.mails button:hover{color:#fff}
+/* the letter and its envelope */
+.stage{--eh:clamp(190px,46vw,278px);position:relative;perspective:1500px;display:grid;grid-template-rows:auto var(--eh);min-height:650px;align-content:end}
+.env{position:absolute;left:0;right:0;bottom:0;height:var(--eh);z-index:1;transform-style:preserve-3d;will-change:transform}
+.env>*{position:absolute}.back{inset:0;border-radius:10px;background:#c9d3ec}.back::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(rgba(20,28,66,.34),rgba(20,28,66,.05) 60%)}
+.flap{left:0;right:0;top:0;height:62%;transform-origin:50% 0;z-index:5;filter:drop-shadow(0 3px 4px rgba(10,16,45,.35))}.flap svg,.pocket svg{display:block;width:100%;height:100%}
+.pocket{inset:0;z-index:4;border-radius:10px;overflow:hidden}.front{position:absolute;left:0;right:0;bottom:0;height:var(--eh);z-index:3;border-radius:10px;overflow:hidden;visibility:hidden;pointer-events:none}.front svg{display:block;width:100%;height:100%}.open .front{visibility:visible}
+.env:not(.down){transform:translateY(-150px)}
+.seal{left:50%;top:62%;width:66px;height:66px;margin:-33px 0 0 -33px;z-index:6}
+.stamp{right:16px;top:16px;width:54px;z-index:5;opacity:0}
+.letter{grid-row:1;position:relative;z-index:2;width:90%;margin:0 auto -110px;padding:26px clamp(18px,4vw,34px) 124px;border-radius:5px;background:#fdf8ec;color:#1d2443;box-shadow:0 10px 30px rgba(5,8,25,.4);visibility:hidden}
+.open .letter{visibility:visible}.letter[inert]{pointer-events:none}
+.letter b.hi{display:block;font:700 30px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:12px}
+.letter fieldset{border:0;padding:0;margin:0 0 12px}.letter legend,.letter label.f{display:block;font-size:15px;font-weight:500;color:#4c567c;padding:0;margin-bottom:5px}
+.why{display:flex;flex-wrap:wrap;gap:8px}.why label{cursor:pointer}.why input{position:absolute;opacity:0;pointer-events:none}.why span{display:block;padding:6px 13px;border:1.5px solid #aab4d3;border-radius:7px;font-size:16px;font-weight:500}.why input:checked+span{background:#1d2f78;border-color:#1d2f78;color:#fff}.why input:focus-visible+span{outline:3px solid #d95926;outline-offset:2px}
+.letter input[type=text],.letter input[type=email],.letter textarea{width:100%;font:17px/30px Barlow,sans-serif;color:#1d2443;background:none;border:0;border-bottom:1.5px solid #aab4d3;padding:2px 0;border-radius:0}
+.letter textarea{border:0;height:150px;resize:none;background:repeating-linear-gradient(transparent 0 28.500px,#c6cee4 28.500px 30px) local;padding:0}
+.letter input:focus,.letter textarea:focus{outline:none;border-color:#d95926;box-shadow:0 1.5px 0 #d95926}.letter ::placeholder{color:#6d769a;opacity:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:12px}.hp{position:absolute;left:-9999px}
+.letter .send{margin-top:14px;font:600 18px Barlow,sans-serif;padding:11px 24px;border:0;border-radius:8px;background:#c9491a;color:#fff;cursor:pointer}.letter .send:hover{background:#a93a12}.err{min-height:22px;margin:6px 0 0!important;font-size:15.5px!important;color:#a32d0c!important}
+.opener{position:absolute;left:0;right:0;bottom:calc(var(--eh) + 176px);z-index:7;text-align:center}.opener button,.after button,.after a{font:600 18px Barlow,sans-serif;padding:12px 24px;border-radius:8px;border:0;background:#ff9a4d;color:#1d0f04;cursor:pointer;text-decoration:none;display:inline-block}.opener button:hover,.after button:hover,.after a:hover{background:#ffb27a}
+.env.click{cursor:pointer}.env.click:hover .flap{transform:rotateX(14deg);transition:transform .25s}
+.fold{position:absolute;z-index:2;transform-style:preserve-3d;visibility:hidden}.fold i{position:absolute;left:0;right:0;height:33.400%;background:#fdf8ec;backface-visibility:visible;box-shadow:0 2px 10px rgba(5,8,25,.25)}
+.fold i::after{content:"";position:absolute;inset:16% 9%;background:repeating-linear-gradient(#b9c2dc 0 2px,transparent 2px 22px)}.fold .f1{top:0;transform-origin:50% 100%}.fold .f2{top:33.300%}.fold .f3{top:66.600%;transform-origin:50% 0}
+.after{position:absolute;left:0;right:0;bottom:60px;z-index:8;text-align:center;display:none}.after.on{display:block}.after h3{font:700 34px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0;text-wrap:balance}.after p{margin:14px auto 20px;color:#d6dff2;max-width:36ch}.after .go{justify-content:center}.after .ln{background:none;border:1.5px solid #6d86c4;color:#f3f6fd}.after .ln:hover{background:none;border-color:#fff}
+#road{position:relative;height:170px;margin:30px calc(-1*max(4vw,16px)) 0;background:linear-gradient(transparent 0 118px,#0a0f26 118px)}#road::before{content:"";position:absolute;left:0;right:0;top:142px;height:4px;background:repeating-linear-gradient(90deg,#8d9ac4 0 46px,transparent 46px 92px)}
+#road .hills{position:absolute;left:0;bottom:52px;width:100%;height:112px}#moto{position:absolute;left:0;bottom:30px;width:190px;transform:translateX(-240px);z-index:3}#moto .wh{transform-box:fill-box;transform-origin:center}#moto .lid{transform-box:fill-box;transform-origin:0 100%}
+#moto.go .wh{animation:wh .45s linear infinite}#moto.go .bd{animation:bd .22s ease-in-out infinite alternate}@keyframes wh{to{transform:rotate(360deg)}}@keyframes bd{to{transform:translateY(1.600px)}}
+.puff{position:absolute;bottom:40px;width:16px;height:16px;border-radius:50%;background:#aebbe0;opacity:0}
+@media(max-width:860px){#contact .cw{grid-template-columns:minmax(0,1fr)}#contact .ct{position:static}.stage{min-height:640px}.two{grid-template-columns:1fr;gap:10px}.letter{width:94%}#moto{width:150px}}
+@media(prefers-reduced-motion:reduce){#moto.go .wh,#moto.go .bd{animation:none}}
